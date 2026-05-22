@@ -1,0 +1,692 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Fund TZ</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{
+            font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+            background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+            min-height:100vh;color:#fff
+        }
+        .entry-page{
+            display:flex;justify-content:center;align-items:center;
+            min-height:100vh;padding:20px
+        }
+        .entry-card{
+            background:rgba(255,255,255,0.05);
+            backdrop-filter:blur(15px);
+            border:1px solid rgba(255,255,255,0.1);
+            border-radius:24px;padding:40px;
+            width:100%;max-width:420px;text-align:center;
+            box-shadow:0 25px 50px rgba(0,0,0,0.5)
+        }
+        .entry-card h1{
+            font-size:2rem;
+            background:linear-gradient(90deg,#f7971e,#ffd200);
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+            margin-bottom:5px
+        }
+        .entry-card .subtitle{color:#aaa;font-size:0.9rem;margin-bottom:25px}
+        .entry-card .follow-msg{
+            background:rgba(255,200,0,0.1);
+            border:1px solid rgba(255,200,0,0.3);
+            border-radius:12px;padding:16px;margin-bottom:20px;font-size:0.95rem;line-height:1.6
+        }
+        .entry-card .follow-msg a{
+            color:#ffd200;font-weight:bold;text-decoration:none;
+            display:inline-block;margin-top:8px;padding:10px 20px;
+            background:rgba(255,200,0,0.15);border-radius:30px;
+            border:1px solid rgba(255,200,0,0.3);transition:0.3s
+        }
+        .entry-card .follow-msg a:hover{background:rgba(255,200,0,0.25);transform:scale(1.02)}
+        .entry-card .follow-check{
+            display:flex;align-items:center;gap:12px;
+            justify-content:center;margin-bottom:25px;font-size:1rem
+        }
+        .entry-card .follow-check input[type="checkbox"]{
+            width:20px;height:20px;margin:0;
+            accent-color:#f7971e;cursor:pointer
+        }
+        .btn{
+            width:100%;padding:14px;border:none;
+            border-radius:12px;font-size:1rem;
+            font-weight:bold;cursor:pointer;transition:0.3s;
+            text-transform:uppercase;letter-spacing:1px
+        }
+        .btn-primary{background:linear-gradient(90deg,#f7971e,#ffd200);color:#000}
+        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(247,151,30,0.4)}
+        .btn-primary:disabled{opacity:0.5;cursor:not-allowed;transform:none;box-shadow:none}
+        .btn-success{background:linear-gradient(90deg,#11998e,#38ef7d);color:#000}
+        .btn-success:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(17,153,142,0.4)}
+        .btn-danger{background:linear-gradient(90deg,#eb3349,#f45c43);color:#fff}
+        .btn-danger:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(235,51,73,0.4)}
+        .btn-sm{padding:10px 20px;width:auto;font-size:0.85rem}
+        #dashboardPage{display:none;padding:20px;max-width:900px;margin:0 auto}
+        .top-bar{
+            display:flex;justify-content:space-between;align-items:center;
+            flex-wrap:wrap;gap:15px;margin-bottom:20px;
+            padding-bottom:15px;border-bottom:1px solid rgba(255,255,255,0.1)
+        }
+        .top-bar .brand{
+            font-size:1.4rem;font-weight:bold;
+            background:linear-gradient(90deg,#f7971e,#ffd200);
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent
+        }
+        .top-bar .user-info{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+        .top-bar .user-info .balance{
+            background:rgba(255,200,0,0.15);padding:6px 16px;
+            border-radius:30px;font-weight:bold;color:#ffd200;
+            border:1px solid rgba(255,200,0,0.3)
+        }
+        .top-bar .user-info .daily-limit{
+            background:rgba(56,239,125,0.1);padding:6px 16px;
+            border-radius:30px;font-weight:bold;color:#38ef7d;
+            border:1px solid rgba(56,239,125,0.3);font-size:0.85rem
+        }
+        .video-container{
+            background:rgba(255,255,255,0.05);
+            border-radius:20px;padding:25px;margin-bottom:20px;
+            border:1px solid rgba(255,255,255,0.08)
+        }
+        .video-container h2{margin-bottom:5px;font-size:1.2rem}
+        .video-container .earn-info{color:#aaa;font-size:0.9rem;margin-bottom:15px}
+        .video-wrapper{
+            position:relative;width:100%;padding-bottom:56.25%;
+            background:#000;border-radius:12px;overflow:hidden;margin-bottom:15px
+        }
+        .video-wrapper iframe{
+            position:absolute;top:0;left:0;width:100%;height:100%;border:none
+        }
+        .video-controls{
+            display:flex;justify-content:space-between;
+            align-items:center;flex-wrap:wrap;gap:12px
+        }
+        .video-controls .timer{font-size:1.1rem;color:#ffd200;font-weight:bold}
+        .video-controls .earned-badge{
+            background:rgba(56,239,125,0.15);color:#38ef7d;
+            padding:5px 14px;border-radius:30px;font-weight:bold;
+            font-size:0.9rem;border:1px solid rgba(56,239,125,0.3)
+        }
+        .progress-bar{
+            width:100%;height:6px;background:rgba(255,255,255,0.1);
+            border-radius:10px;margin:12px 0;overflow:hidden
+        }
+        .progress-bar .progress-fill{
+            height:100%;width:0%;
+            background:linear-gradient(90deg,#f7971e,#ffd200);
+            border-radius:10px;transition:width 0.5s
+        }
+        .stats-grid{
+            display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+            gap:12px;margin-bottom:20px
+        }
+        .stat-card{
+            background:rgba(255,255,255,0.05);
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:16px;padding:18px;text-align:center
+        }
+        .stat-card .stat-value{font-size:1.6rem;font-weight:bold;color:#ffd200}
+        .stat-card .stat-label{color:#aaa;font-size:0.8rem;margin-top:4px}
+        .history-section{
+            background:rgba(255,255,255,0.05);
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:20px;padding:25px;margin-bottom:20px
+        }
+        .history-section h3{margin-bottom:12px;font-size:1.1rem}
+        .history-item{
+            display:flex;justify-content:space-between;
+            padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.85rem
+        }
+        .history-item:last-child{border-bottom:none}
+        .history-item .hist-amount{font-weight:bold}
+        .history-item .hist-amount.green{color:#38ef7d}
+        .history-item .hist-amount.red{color:#f45c43}
+        .history-item .hist-date{color:#888;font-size:0.75rem}
+        .notification{
+            position:fixed;top:20px;right:20px;padding:14px 22px;
+            border-radius:12px;font-weight:bold;z-index:9999;
+            transform:translateX(120%);
+            transition:transform 0.4s cubic-bezier(0.68,-0.55,0.265,1.55);
+            max-width:350px;box-shadow:0 10px 30px rgba(0,0,0,0.4);
+            font-size:0.95rem
+        }
+        .notification.show{transform:translateX(0)}
+        .notification.success{background:linear-gradient(90deg,#11998e,#38ef7d);color:#000}
+        .notification.error{background:linear-gradient(90deg,#eb3349,#f45c43);color:#fff}
+        .notification.info{background:linear-gradient(90deg,#2193b0,#6dd5ed);color:#000}
+        .notification.warning{background:linear-gradient(90deg,#f7971e,#ffd200);color:#000}
+        .modal-overlay{
+            display:none;position:fixed;top:0;left:0;width:100%;height:100%;
+            background:rgba(0,0,0,0.7);backdrop-filter:blur(5px);
+            z-index:9998;justify-content:center;align-items:center;padding:20px
+        }
+        .modal-overlay.active{display:flex}
+        .modal-box{
+            background:#1a1a2e;border-radius:20px;padding:30px;
+            max-width:400px;width:100%;border:1px solid rgba(255,255,255,0.1);
+            text-align:center
+        }
+        .modal-box h3{margin-bottom:12px;font-size:1.3rem}
+        .modal-box p{color:#ccc;margin-bottom:18px;line-height:1.6;font-size:0.95rem}
+        .hidden{display:none!important}
+        .limit-msg{text-align:center;padding:40px 20px}
+        .limit-msg h2{color:#ffd200;font-size:1.5rem}
+        .limit-msg p{color:#aaa;margin-top:12px;font-size:1rem;line-height:1.6}
+
+        /* ===== WITHDRAW SECTION ===== */
+        .withdraw-container{
+            background:rgba(255,255,255,0.05);
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:20px;padding:25px;margin-bottom:20px
+        }
+        .withdraw-container h3{margin-bottom:8px;font-size:1.2rem}
+        .withdraw-container .wd-desc{color:#aaa;font-size:0.9rem;margin-bottom:20px;line-height:1.5}
+        .withdraw-container .wd-desc strong{color:#ffd200}
+        .wd-tabs{
+            display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap
+        }
+        .wd-tab{
+            flex:1;min-width:120px;padding:12px;border-radius:12px;
+            border:1px solid rgba(255,255,255,0.15);cursor:pointer;
+            text-align:center;font-weight:bold;font-size:0.9rem;
+            transition:0.3s;background:rgba(255,255,255,0.05);color:#aaa
+        }
+        .wd-tab.active{
+            border-color:#f7971e;background:rgba(247,151,30,0.15);color:#ffd200
+        }
+        .wd-tab:hover{border-color:rgba(255,255,255,0.3)}
+        .wd-form{display:none}
+        .wd-form.active{display:block}
+        .wd-form label{
+            display:block;font-size:0.85rem;color:#aaa;
+            margin-bottom:5px;margin-top:14px
+        }
+        .wd-form label:first-of-type{margin-top:0}
+        .wd-form input,.wd-form select{
+            width:100%;padding:12px 16px;
+            border:1px solid rgba(255,255,255,0.2);
+            border-radius:10px;background:rgba(255,255,255,0.08);
+            color:#fff;font-size:0.95rem;outline:none;
+            transition:0.3s
+        }
+        .wd-form select option{background:#1a1a2e;color:#fff}
+        .wd-form input:focus,.wd-form select:focus{border-color:#f7971e;background:rgba(255,255,255,0.12)}
+        .wd-instructions{
+            background:rgba(255,200,0,0.08);
+            border:1px solid rgba(255,200,0,0.2);
+            border-radius:12px;padding:16px;margin:18px 0;
+            color:#ffd200;font-size:0.9rem;line-height:1.7
+        }
+        .wd-instructions strong{color:#fff}
+        .wd-instructions a{
+            color:#38ef7d;font-weight:bold;text-decoration:none
+        }
+        .wd-instructions a:hover{text-decoration:underline}
+        .wd-note{
+            color:#888;font-size:0.8rem;margin-top:10px;line-height:1.5
+        }
+        .wd-note strong{color:#aaa}
+    </style>
+</head>
+<body>
+
+<div id="notification" class="notification"></div>
+
+<!-- ============ ENTRY PAGE ============ -->
+<div id="entryPage" class="entry-page">
+    <div class="entry-card">
+        <h1>Video Fund TZ</h1>
+        <p class="subtitle">Tazama video, Pata pesa! Kila video $2</p>
+        <div class="follow-msg">
+            <strong>Hatua ya kuingia:</strong><br>
+            Bofya hapa chini kufuata ukurasa wetu wa Facebook,<br>
+            kisha rudi na cheki "Nimefuata".
+            <br>
+            <a href="https://www.facebook.com/inocent.ndosi.7" target="_blank" rel="noopener">📌 Fuata Ukurasa Wetu Facebook</a>
+        </div>
+        <div class="follow-check">
+            <input type="checkbox" id="followCheck">
+            <label for="followCheck">Nimefuata ukurasa wa Facebook</label>
+        </div>
+        <button class="btn btn-primary" id="enterBtn" disabled>INGIA</button>
+        <p style="margin-top:15px;color:#888;font-size:0.8rem">Unahitaji kufuata ukurasa wetu kwanza</p>
+    </div>
+</div>
+
+<!-- ============ DASHBOARD ============ -->
+<div id="dashboardPage">
+    <div class="top-bar">
+        <div class="brand">Video Fund TZ</div>
+        <div class="user-info">
+            <span class="daily-limit" id="dailyLimitDisplay">📺 0/10 Leo</span>
+            <span class="balance" id="displayBalance">$0.00</span>
+            <button class="btn btn-danger btn-sm" id="logoutBtn">Toka</button>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value" id="totalVideosWatched">0</div>
+            <div class="stat-label">Jumla ya Video</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="totalEarned">$0</div>
+            <div class="stat-label">Jumla ya Pato</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="videosToNextPayout">50</div>
+            <div class="stat-label">Video Kufikia $100</div>
+        </div>
+    </div>
+
+    <!-- Video Section -->
+    <div class="video-container" id="videoSection">
+        <h2>Tazama Video</h2>
+        <p class="earn-info">Video inahesabu moja kwa moja. Baada ya sekunde 50 unapata <strong>$2</strong></p>
+        <div class="video-wrapper">
+            <iframe id="videoPlayer" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+        <div class="video-controls">
+            <div><span class="timer" id="videoTimer">⏱ 0 / 50s</span></div>
+            <div>
+                <span class="earned-badge" id="lastEarnedBadge">+$0.00</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Limit Reached -->
+    <div class="video-container hidden" id="limitReachedMsg">
+        <div class="limit-msg">
+            <h2>Umefikia Kikomo cha Leo!</h2>
+            <p>Umemaliza video 10 kwa siku ya leo.<br>Rudi kesho kupata zaidi!<br><br>Kikomo kinarefresh baada ya masaa 24.</p>
+        </div>
+    </div>
+
+    <!-- ============ WITHDRAW SECTION (fixed) ============ -->
+    <div class="withdraw-container" id="withdrawSection">
+        <h3>💰 Toa Pesa</h3>
+        <p class="wd-desc">
+            Unahitaji angalau <strong>$100</strong> kuweza kutoa. Chagua njia ya kupokea pesa zako.
+        </p>
+
+        <!-- Locked (balance < $100) -->
+        <div id="wdLocked">
+            <p style="color:#aaa;font-size:0.95rem;padding:10px 0">
+                Una <strong id="wdBalanceNeeded">$0.00</strong>. Endelea kutazama video kufikia <strong>$100</strong>.
+            </p>
+        </div>
+
+        <!-- Already requested -->
+        <div id="wdAlready" class="hidden">
+            <p style="color:#38ef7d;padding:15px 0;font-size:1rem">
+                ✅ Ombi lako la uondoaji linashughulikiwa. Subiri masaa 24.
+            </p>
+        </div>
+
+        <!-- Withdraw form (shown when balance >= $100) -->
+        <div id="wdFormArea" class="hidden">
+            <!-- Tabs -->
+            <div class="wd-tabs">
+                <div class="wd-tab active" onclick="switchTab('bank')">🏦 Benki</div>
+                <div class="wd-tab" onclick="switchTab('mobile')">📱 M-Pesa / Tigo</div>
+            </div>
+
+            <!-- Bank Form -->
+            <div class="wd-form active" id="formBank">
+                <label>Jina la Benki</label>
+                <select id="bankSelect">
+                    <option value="">-- Chagua Benki --</option>
+                    <option value="NMB">NMB Bank</option>
+                    <option value="CRDB">CRDB Bank</option>
+                    <option value="NBC">NBC Bank</option>
+                    <option value="Stanbic">Stanbic Bank</option>
+                    <option value="KCB">KCB Bank</option>
+                    <option value="DCB">DCB Bank</option>
+                    <option value="Exim">Exim Bank</option>
+                    <option value="BOA">Bank of Africa (BOA)</option>
+                    <option value="ABSA">ABSA Bank</option>
+                    <option value="DTB">Diamond Trust Bank</option>
+                    <option value="UBA">UBA Bank</option>
+                    <option value="Azania">Azania Bank</option>
+                    <option value="TIB">TIB Development Bank</option>
+                    <option value="PBZ">People's Bank of Zanzibar</option>
+                    <option value="BankM">Bank M</option>
+                    <option value="Mkombozi">Mkombozi Commercial Bank</option>
+                    <option value="Maendeleo">Maendeleo Bank</option>
+                    <option value="Yetu">Yetu Microfinance Bank</option>
+                    <option value="PostBank">PostBank Tanzania</option>
+                    <option value="Access">Access Bank</option>
+                    <option value="Equity">Equity Bank</option>
+                    <option value="Citibank">Citibank Tanzania</option>
+                    <option value="StanChart">Standard Chartered</option>
+                    <option value="Habib">Habib African Bank</option>
+                    <option value="ICB">ICB Banking Group</option>
+                </select>
+                <label>Namba ya Akaunti ya Benki</label>
+                <input type="text" id="bankAccount" placeholder="Ingiza namba ya akaunti">
+                <label>Jina la Mwenye Akaunti</label>
+                <input type="text" id="bankHolder" placeholder="Jina kamili kama la benki">
+            </div>
+
+            <!-- Mobile Form -->
+            <div class="wd-form" id="formMobile">
+                <label>Aina ya Mtandao</label>
+                <select id="networkSelect">
+                    <option value="">-- Chagua Mtandao --</option>
+                    <option value="M-Pesa">Vodacom (M-Pesa)</option>
+                    <option value="TigoPesa">Tigo (Tigo Pesa)</option>
+                    <option value="AirtelMoney">Airtel (Airtel Money)</option>
+                    <option value="Halopesa">Halotel (HaloPesa)</option>
+                    <option value="TTCL">TTCL</option>
+                    <option value="Zantel">Zantel (Ezy Pesa)</option>
+                    <option value="Smile">Smile Communications</option>
+                </select>
+                <label>Namba ya Simu</label>
+                <input type="tel" id="phoneInput" placeholder="+255 6XX XXX XXX">
+            </div>
+
+            <!-- Payment Instructions -->
+            <div class="wd-instructions">
+                <strong>📋 Hatua za kukamilisha uondoaji:</strong><br><br>
+                1. Hakikisha una angalau <strong>$100</strong> kwenye salio lako.<br>
+                2. Lipa ada ya usindikaji <strong>Tsh 10,000</strong> kwa namba:<br>
+                &nbsp;&nbsp;&nbsp;📱 <strong>+255 694 802 581</strong> (M-Pesa)<br>
+                3. Picha skrini (screenshot) ya malipo na utume kwa WhatsApp:<br>
+                &nbsp;&nbsp;&nbsp;💬 <a href="https://wa.me/255658410560" target="_blank"><strong>+255 658 410 560</strong></a><br>
+                4. Utapokea <strong>Code ya Kutoa</strong> kupitia WhatsApp.<br>
+                5. Ingiza code hapa chini na bonyeza THIBITISHA.<br><br>
+                📌 Pesa zako zitafika ndani ya <strong>masaa 24</strong> baada ya uthibitisho.
+            </div>
+
+            <label>Code ya Kutoa (kutoka WhatsApp)</label>
+            <input type="text" id="activationCode" placeholder="Weka code uliyopata WhatsApp">
+
+            <button class="btn btn-success" id="submitWithdrawBtn">THIBITISHA NA KUTOHELA</button>
+            <p class="wd-note">💡 Baada ya kutuma Tsh 10,000 na screenshot, utapewa code ya kutoa. Kisha ingiza code hapo juu na bonyeza kutoa.</p>
+        </div>
+    </div>
+
+    <!-- History -->
+    <div class="history-section">
+        <h3>📜 Historia ya Shughuli</h3>
+        <div id="historyList">
+            <p style="color:#888;font-size:0.9rem">Hakuna shughuli bado.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="earnModal">
+    <div class="modal-box">
+        <h3>✅ Umepata $2!</h3>
+        <p>Hongera! Umemaliza kutazama video.<br><strong>$2</strong> zimeongezwa kwenye salio lako.</p>
+        <button class="btn btn-success" id="modalNextBtn">VIDEO INAYOFUATA</button>
+    </div>
+</div>
+
+<script>
+// ============================================================
+// CONFIG
+// ============================================================
+var YOUTUBE_VIDEOS = [
+    'https://www.youtube.com/embed/dQw4w9WgXcQ',
+    'https://www.youtube.com/embed/9bZkp7q19f0',
+    'https://www.youtube.com/embed/kJQP7kiw5Fk',
+    'https://www.youtube.com/embed/OPf0YbXqDm0',
+    'https://www.youtube.com/embed/JGwWNGJdvx8',
+    'https://www.youtube.com/embed/hT_nvWreIhg',
+    'https://www.youtube.com/embed/RgKAFK5djSk',
+    'https://www.youtube.com/embed/60ItHLz5WEA',
+    'https://www.youtube.com/embed/fJ9rUzIMcZQ',
+    'https://www.youtube.com/embed/_Yhyp-_hX2s',
+    'https://www.youtube.com/embed/HP-MbfHFUqs',
+    'https://www.youtube.com/embed/CevxZvSJLk8',
+    'https://www.youtube.com/embed/3JZ4pnNtyxQ',
+    'https://www.youtube.com/embed/gG_dA32oH44',
+    'https://www.youtube.com/embed/jNQXAC9IVRw'
+];
+
+var WATCH_SECONDS = 50;
+var REWARD_PER_VIDEO = 2;
+var MIN_WITHDRAW = 100;
+var DAILY_LIMIT = 10;
+
+// ============================================================
+// STATE
+// ============================================================
+function getDefaultState(){
+    return {
+        balance: 0, videosWatched: 0, totalEarned: 0,
+        pendingWithdraw: false, history: [],
+        dailyCount: 0, dailyDate: new Date().toDateString()
+    };
+}
+function loadState(){
+    try {
+        var s = localStorage.getItem('vftz');
+        if(s){
+            var p = JSON.parse(s);
+            if(p.dailyDate !== new Date().toDateString()){
+                p.dailyCount = 0; p.dailyDate = new Date().toDateString();
+                saveState(p);
+            }
+            return p;
+        }
+    } catch(e){}
+    return null;
+}
+function saveState(s){ localStorage.setItem('vftz', JSON.stringify(s)); }
+
+var state = loadState() || getDefaultState();
+if(!loadState()) saveState(state);
+
+// ============================================================
+// DOM HELPERS
+// ============================================================
+function $(id){ return document.getElementById(id); }
+
+function notify(msg, type){
+    var n = $('notification');
+    n.textContent = msg;
+    n.className = 'notification '+(type||'info');
+    void n.offsetWidth;
+    n.classList.add('show');
+    clearTimeout(n._timer);
+    n._timer = setTimeout(function(){ n.classList.remove('show'); }, 5000);
+}
+
+function getRandomVideo(){ return YOUTUBE_VIDEOS[Math.floor(Math.random()*YOUTUBE_VIDEOS.length)]; }
+function fmt(n){ return '$'+Number(n).toFixed(2); }
+
+function addHistory(type, amount, desc){
+    var now = new Date();
+    var ds = now.toLocaleDateString('sw-TZ')+' '+now.toLocaleTimeString('sw-TZ',{hour:'2-digit',minute:'2-digit'});
+    state.history.unshift({type:type, amount:amount, desc:desc, date:ds});
+    saveState(state);
+    renderHistory();
+}
+
+// ============================================================
+// TAB SWITCH (global function)
+// ============================================================
+function switchTab(tab){
+    var tabs = document.querySelectorAll('.wd-tab');
+    for(var i=0;i<tabs.length;i++) tabs[i].classList.remove('active');
+    document.getElementById('formBank').classList.remove('active');
+    document.getElementById('formMobile').classList.remove('active');
+    if(tab==='bank'){
+        document.getElementById('formBank').classList.add('active');
+        tabs[0].classList.add('active');
+    } else {
+        document.getElementById('formMobile').classList.add('active');
+        tabs[1].classList.add('active');
+    }
+}
+
+// ============================================================
+// RENDER
+// ============================================================
+function renderDashboard(){
+    $('displayBalance').textContent = fmt(state.balance);
+    $('totalVideosWatched').textContent = state.videosWatched;
+    $('totalEarned').textContent = fmt(state.totalEarned);
+    var nd = Math.max(0, MIN_WITHDRAW - state.balance);
+    $('videosToNextPayout').textContent = Math.ceil(nd / REWARD_PER_VIDEO);
+    $('dailyLimitDisplay').textContent = '📺 '+state.dailyCount+'/'+DAILY_LIMIT+' Leo';
+
+    // Withdraw logic
+    if(state.pendingWithdraw){
+        $('wdLocked').style.display = 'block';
+        $('wdAlready').classList.remove('hidden');
+        $('wdFormArea').classList.add('hidden');
+    } else if(state.balance >= MIN_WITHDRAW){
+        $('wdLocked').style.display = 'none';
+        $('wdAlready').classList.add('hidden');
+        $('wdFormArea').classList.remove('hidden');
+    } else {
+        $('wdLocked').style.display = 'block';
+        $('wdAlready').classList.add('hidden');
+        $('wdFormArea').classList.add('hidden');
+        $('wdBalanceNeeded').textContent = fmt(state.balance);
+    }
+
+    // Video section
+    if(state.dailyCount >= DAILY_LIMIT){
+        $('videoSection').classList.add('hidden');
+        $('limitReachedMsg').classList.remove('hidden');
+    } else {
+        $('videoSection').classList.remove('hidden');
+        $('limitReachedMsg').classList.add('hidden');
+    }
+}
+
+function renderHistory(){
+    var list = $('historyList');
+    if(state.history.length===0){
+        list.innerHTML = '<p style="color:#888;font-size:0.9rem">Hakuna shughuli bado.</p>';
+        return;
+    }
+    var html = '';
+    for(var i=0;i<state.history.length;i++){
+        var h = state.history[i];
+        var c = h.type==='earn'?'green':'red';
+        var s = h.type==='earn'?'+':'-';
+        html += '<div class="history-item"><span>'+h.desc+'</span><span><span class="hist-amount '+c+'">'+s+fmt(h.amount)+'</span> <span class="hist-date">'+h.date+'</span></span></div>';
+    }
+    list.innerHTML = html;
+}
+
+// ============================================================
+// VIDEO LOGIC
+// ============================================================
+var watchInterval = null, isWatching = false, currentTimer = 0, videoLocked = false;
+
+function stopWatch(){ if(watchInterval){clearInterval(watchInterval);watchInterval=null;} isWatching=false; }
+
+function loadNewVideo(){
+    stopWatch();
+    currentTimer=0; videoLocked=false;
+    $('videoTimer').textContent = '⏱ 0 / '+WATCH_SECONDS+'s';
+    $('progressFill').style.width = '0%';
+    $('lastEarnedBadge').textContent = '+$0.00';
+    if(state.dailyCount>=DAILY_LIMIT){renderDashboard(); return;}
+    $('videoPlayer').src = getRandomVideo();
+    setTimeout(function(){
+        if(!videoLocked && state.dailyCount<DAILY_LIMIT && !isWatching) startWatching();
+    }, 2000);
+}
+
+function startWatching(){
+    if(isWatching||videoLocked) return;
+    if(state.dailyCount>=DAILY_LIMIT){renderDashboard(); return;}
+    isWatching=true;
+    watchInterval=setInterval(function(){
+        currentTimer++;
+        $('videoTimer').textContent = '⏱ '+currentTimer+' / '+WATCH_SECONDS+'s';
+        $('progressFill').style.width = Math.min((currentTimer/WATCH_SECONDS)*100,100)+'%';
+        if(currentTimer>=WATCH_SECONDS){
+            stopWatch(); videoLocked=true;
+            state.balance+=REWARD_PER_VIDEO; state.videosWatched++; state.totalEarned+=REWARD_PER_VIDEO; state.dailyCount++;
+            saveState(state);
+            $('lastEarnedBadge').textContent = '+$'+REWARD_PER_VIDEO+'.00';
+            addHistory('earn', REWARD_PER_VIDEO, 'Video #'+state.videosWatched);
+            renderDashboard();
+            $('earnModal').classList.add('active');
+        }
+    },1000);
+}
+
+function nextVideo(){
+    $('earnModal').classList.remove('active');
+    if(state.dailyCount>=DAILY_LIMIT){renderDashboard(); notify('Umefikia kikomo cha video 10 kwa leo!','warning'); return; }
+    loadNewVideo();
+}
+
+// ============================================================
+// EVENT LISTENERS
+// ============================================================
+document.addEventListener('DOMContentLoaded', function(){
+    // Entry
+    $('followCheck').addEventListener('change', function(){ $('enterBtn').disabled = !this.checked; });
+    $('enterBtn').addEventListener('click', function(){
+        if(!$('followCheck').checked){ notify('Tafadhali fuata ukurasa wa Facebook kwanza!','error'); return; }
+        $('entryPage').style.display = 'none';
+        $('dashboardPage').style.display = 'block';
+        setTimeout(function(){
+            renderDashboard(); renderHistory();
+            if(state.dailyCount>=DAILY_LIMIT) notify('Umefikia kikomo cha video 10 kwa leo! Rudi kesho.','warning');
+            else { loadNewVideo(); notify('Karibu Video Fund TZ! Tazama video kupata $2 kila moja.','success'); }
+        },100);
+    });
+    $('logoutBtn').addEventListener('click', function(){
+        stopWatch(); videoLocked=true;
+        $('dashboardPage').style.display = 'none';
+        $('entryPage').style.display = 'flex';
+        $('followCheck').checked=false; $('enterBtn').disabled=true;
+        $('videoPlayer').src='';
+    });
+    $('modalNextBtn').addEventListener('click', nextVideo);
+
+    // Submit withdraw
+    $('submitWithdrawBtn').addEventListener('click', function(){
+        var activeTab = document.querySelector('.wd-tab.active');
+        var method = activeTab ? (activeTab.textContent.includes('Benki')?'bank':'mobile') : 'bank';
+        var code = $('activationCode').value.trim();
+        if(!code || code.length<3){ notify('Tafadhali ingiza Code ya Kutoa uliyopata WhatsApp','error'); return; }
+
+        var details = '';
+        if(method==='bank'){
+            var bank = $('bankSelect').value;
+            var acc = $('bankAccount').value.trim();
+            var holder = $('bankHolder').value.trim();
+            if(!bank||!acc||!holder){ notify('Tafadhali jaza taarifa zote za benki','error'); return; }
+            details = bank+' - '+acc+' ('+holder+')';
+        } else {
+            var net = $('networkSelect').value;
+            var ph = $('phoneInput').value.trim();
+            if(!net||!ph){ notify('Tafadhali jaza taarifa zote za simu','error'); return; }
+            details = net+' - '+ph;
+        }
+
+        state.pendingWithdraw = true;
+        var amt = state.balance;
+        addHistory('withdraw', amt, 'Uondoaji - '+method.toUpperCase()+' | Code: '+code+' | '+details);
+        state.balance = 0;
+        saveState(state);
+        renderDashboard();
+        $('activationCode').value=''; $('bankAccount').value=''; $('bankHolder').value=''; $('phoneInput').value='';
+        $('bankSelect').value=''; $('networkSelect').value='';
+        notify('Ombi limekamilika! '+fmt(amt)+' zitatumwa ndani ya masaa 24.','success');
+    });
+
+    renderHistory();
+});
+</script>
+</body>
+</html>
